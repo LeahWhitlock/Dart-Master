@@ -1,0 +1,51 @@
+﻿@page "/"
+
+<PageTitle>Dart Master Games</PageTitle>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Players</th>
+            <th>Release Date</th>
+            <th class="text-end">Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var game in Games)
+        {
+            <tr>
+                <td>@game.Name</td>
+                <td>@game.Description</td>
+                <td>@game.Players</td>
+                <td>@game.ReleaseDate.ToShortDateString()</td>
+                <td class="text-end">@game.Price.ToString("C")</td>
+                <td></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private GameSummary[] Games =
+    [
+        new () { 
+            Id = Guid.NewGuid(), 
+            Name = "Around The World", 
+            Description = "A classic dart game",
+            Players = "1-4", 
+            Price = 0.01m, 
+            ReleaseDate = DateTime.Now 
+            },
+        new () { 
+            Id = Guid.NewGuid(), 
+            Name = "Cricket", 
+            Description = "Another dart game", 
+            Players = "2 or 4", 
+            Price = 0.01m, 
+            ReleaseDate = DateTime.Now 
+        }
+    ];
+}
